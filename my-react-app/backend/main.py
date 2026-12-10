@@ -4,7 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 import logging
 import os
 from contextlib import asynccontextmanager
-from database import engine, Base
+from .database import engine, Base
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
