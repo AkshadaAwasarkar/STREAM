@@ -4,7 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 import logging
 import os
 from contextlib import asynccontextmanager
-from .database import engine, Base
+from database import engine, Base
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
@@ -39,6 +39,7 @@ app = FastAPI(title="Stream Backend", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
+        "https://stream-tech.netlify.app/",  # Production frontend
         "https://stream-the-three-weirci.vercel.app",  # Production frontend
         "http://localhost:5173",  # Local development
         "http://localhost:3000",  # Alternative local port
