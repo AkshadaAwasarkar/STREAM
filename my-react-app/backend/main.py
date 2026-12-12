@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+
 import logging
 import os
 from contextlib import asynccontextmanager
@@ -36,19 +37,34 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="Stream Backend", lifespan=lifespan)
 
 # Configure CORS - Allow specific origins
+
+from fastapi.middleware.cors import CORSMiddleware
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-        "https://stream-tech.netlify.app/",  # Production frontend
-        "https://stream-the-three-weirci.vercel.app",  # Production frontend
-        "http://localhost:5173",  # Local development
-        "http://localhost:3000",  # Alternative local port
+        "https://main--stream-tech.netlify.app",
+        "https://stream-tech.netlify.app",
+        "http://localhost:5173",
+        "http://localhost:3000",
+        "http://127.0.0.1:5173"
     ],
-    allow_origin_regex="https://.*\\.vercel\\.app",
-    allow_credentials=True,  # Enable credentials support
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_credentials=True,
+    allow_methods=[
+        "GET",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+    ],
+    allow_headers=[
+        "Content-Type",
+        "Authorization",
+        "Accept"
+    ],
 )
+
 
 from .routers import auth, quiz, admin, content, progress
 
